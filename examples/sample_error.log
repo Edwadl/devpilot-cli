@@ -1,0 +1,31 @@
+2024-06-15 14:23:45.678 [ERROR] GameServer-1 - Unhandled exception in player session handler
+Traceback (most recent call last):
+  File "/app/handlers/session.py", line 156, in handle_player_action
+    result = action_executor.execute(action, player_context)
+  File "/app/engine/action_executor.py", line 89, in execute
+    reward = self.reward_calculator.calculate(action, player_context)
+  File "/app/engine/reward_calculator.py", line 234, in calculate
+    items = self.backpack.get_items_by_category(category_id)
+  File "/app/systems/backpack.py", line 67, in get_items_by_category
+    return self.category_map[category_id]
+KeyError: 'limited_event_2024_summer'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/handlers/session.py", line 163, in handle_player_action
+    self.error_handler.handle(exc, player_context)
+  File "/app/handlers/error_handler.py", line 42, in handle
+    self.notifier.send_alert(f"Player {player_context.id} error: {str(exc)}")
+  File="/app/infra/notifier.py", line 78, in send_alert
+    response = httpx.post(self.webhook_url, json=payload, timeout=5)
+httpx.ConnectTimeout: timed out
+
+Additional context:
+- Player ID: US_2847561
+- Action: claim_limited_event_reward
+- Event: limited_event_2024_summer
+- Server: game-east-1
+- Last successful action: 14:23:44.012
+- This error has occurred 47 times in the last 5 minutes
+- Affected players: ~2,300
