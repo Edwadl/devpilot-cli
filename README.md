@@ -48,7 +48,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/edward/devpilot-cli.git
+git clone https://github.com/edwadl/devpilot-cli.git
 cd devpilot-cli
 
 # 安装依赖
